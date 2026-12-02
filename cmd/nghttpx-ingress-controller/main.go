@@ -77,6 +77,7 @@ var (
 	nghttpxHealthPort        = int32(10901)
 	nghttpxAPIPort           = int32(10902)
 	profiling                = false
+	profilingEndpoint        = "127.0.0.1:11250"
 	allowInternalIP          = false
 	defaultTLSSecret         types.NamespacedName
 	ingressClassController   = "zlab.co.jp/nghttpx"
@@ -157,7 +158,9 @@ func main() {
 
 	rootCmd.Flags().Int32Var(&nghttpxAPIPort, "nghttpx-api-port", nghttpxAPIPort, "Port for nghttpx API endpoint.")
 
-	rootCmd.Flags().BoolVar(&profiling, "profiling", profiling, `Enable profiling at the health port.  It exposes /debug/pprof/ endpoint on a port specified by --healthz-port.`)
+	rootCmd.Flags().BoolVar(&profiling, "profiling", profiling, `Enable profiling at the profiling endpoint.  It exposes /debug/pprof/ endpoint on the address specified by --profiling-endpoint.`)
+	rootCmd.Flags().StringVar(&profilingEndpoint, "profiling-endpoint", profilingEndpoint,
+		`profiling endpoint in the form of  [<address>]:<port>.  <address> is optional and if omitted, listens to all interfaces.`)
 
 	rootCmd.Flags().BoolVar(&allowInternalIP, "allow-internal-ip", allowInternalIP,
 		`Allow to use address of type NodeInternalIP when fetching external IP address.  This is the workaround for the cluster configuration where NodeExternalIP or NodeLegacyHostIP is not assigned or cannot be used.`)
@@ -431,7 +434,12 @@ func run(ctx context.Context, _ *cobra.Command, _ []string) {
 	ctx, cancel = context.WithCancel(ctx)
 	defer cancel()
 
-	go registerHandlers(ctx, cancel, lb)
+	go registerHealthzHandlers(ctx, lb)
+
+	if profiling {
+		go registerProfilingHandlers(ctx)
+	}
+
 	go handleSigterm(ctx, cancel)
 
 	lbc.Run(ctx, config)
@@ -511,34 +519,37 @@ func (rc readyzChecker) Check(_ *http.Request) error {
 	return nil
 }
 
-func registerHandlers(ctx context.Context, cancel context.CancelFunc, lb *nghttpx.LoadBalancer) {
+func registerHealthzHandlers(ctx context.Context, lb *nghttpx.LoadBalancer) {
 	log := klog.FromContext(ctx)
 
 	mux := http.NewServeMux()
 	healthz.InstallHandler(mux, newHealthzChecker(nghttpxHealthPort))
 	healthz.InstallReadyzHandler(mux, newReadyzChecker(lb))
 
-	http.HandleFunc("/build", func(w http.ResponseWriter, _ *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, "build: %s - %s", gitRepo, version)
-	})
-
-	http.HandleFunc("/stop", func(http.ResponseWriter, *http.Request) {
-		cancel()
-	})
-
-	if profiling {
-		mux.HandleFunc("/debug/pprof/", pprof.Index)
-		mux.HandleFunc("/debug/pprof/profile", pprof.Profile)
-		mux.HandleFunc("/debug/pprof/symbol", pprof.Symbol)
-	}
-
 	server := &http.Server{
 		Addr:    ":" + strconv.FormatInt(int64(healthzPort), 10),
 		Handler: mux,
 	}
 	if err := server.ListenAndServe(); err != nil {
-		log.Error(err, "Internal HTTP server returned error")
+		log.Error(err, "healthz HTTP server returned error")
+		os.Exit(1)
+	}
+}
+
+func registerProfilingHandlers(ctx context.Context) {
+	log := klog.FromContext(ctx)
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/debug/pprof/", pprof.Index)
+	mux.HandleFunc("/debug/pprof/profile", pprof.Profile)
+	mux.HandleFunc("/debug/pprof/symbol", pprof.Symbol)
+
+	server := &http.Server{
+		Addr:    profilingEndpoint,
+		Handler: mux,
+	}
+	if err := server.ListenAndServe(); err != nil {
+		log.Error(err, "profiling HTTP server returned error")
 		os.Exit(1)
 	}
 }
