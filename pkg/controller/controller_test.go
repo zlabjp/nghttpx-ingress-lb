@@ -47,7 +47,6 @@ import (
 	"k8s.io/client-go/kubernetes/fake"
 	core "k8s.io/client-go/testing"
 	"k8s.io/client-go/tools/events"
-	"k8s.io/utils/ptr"
 	gatewayv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gatewayfake "sigs.k8s.io/gateway-api/pkg/client/clientset/versioned/fake"
 
@@ -603,11 +602,11 @@ func newBackend(name string, addrs []string) (*corev1.Service, *discoveryv1.Endp
 		AddressType: discoveryv1.AddressTypeIPv4,
 		Ports: []discoveryv1.EndpointPort{
 			{
-				Protocol: ptr.To(corev1.ProtocolTCP),
+				Protocol: new(corev1.ProtocolTCP),
 				Port:     new(int32(81)),
 			},
 			{
-				Protocol: ptr.To(corev1.ProtocolTCP),
+				Protocol: new(corev1.ProtocolTCP),
 				Port:     new(int32(80)),
 			},
 		},
@@ -657,11 +656,11 @@ func newBackendWithoutSelectors(name string, addrs []string) (*corev1.Service, *
 		AddressType: discoveryv1.AddressTypeIPv4,
 		Ports: []discoveryv1.EndpointPort{
 			{
-				Protocol: ptr.To(corev1.ProtocolTCP),
+				Protocol: new(corev1.ProtocolTCP),
 				Port:     new(int32(81)),
 			},
 			{
-				Protocol: ptr.To(corev1.ProtocolTCP),
+				Protocol: new(corev1.ProtocolTCP),
 				Port:     new(int32(80)),
 			},
 		},

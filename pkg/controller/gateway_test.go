@@ -10,7 +10,6 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
-	"k8s.io/utils/ptr"
 	gatewayv1 "sigs.k8s.io/gateway-api/apis/v1"
 
 	"github.com/zlabjp/nghttpx-ingress-lb/pkg/nghttpx"
@@ -333,7 +332,7 @@ func TestSyncGateway(t *testing.T) {
 						{
 							Protocol: gatewayv1.HTTPSProtocolType,
 							TLS: &gatewayv1.ListenerTLSConfig{
-								Mode: ptr.To(gatewayv1.TLSModeTerminate),
+								Mode: new(gatewayv1.TLSModeTerminate),
 								CertificateRefs: []gatewayv1.SecretObjectReference{
 									{
 										Name: gatewayv1.ObjectName("cert"),
@@ -448,7 +447,7 @@ func TestSyncGateway(t *testing.T) {
 						{
 							Protocol: gatewayv1.HTTPSProtocolType,
 							TLS: &gatewayv1.ListenerTLSConfig{
-								Mode: ptr.To(gatewayv1.TLSModePassthrough),
+								Mode: new(gatewayv1.TLSModePassthrough),
 								CertificateRefs: []gatewayv1.SecretObjectReference{
 									{
 										Name: gatewayv1.ObjectName("cert"),
@@ -741,7 +740,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("http")),
+								SectionName: new(gatewayv1.SectionName("http")),
 							},
 						},
 					},
@@ -751,7 +750,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 				{
 					ParentRef: gatewayv1.ParentReference{
 						Name:        "gtw",
-						SectionName: ptr.To(gatewayv1.SectionName("http")),
+						SectionName: new(gatewayv1.SectionName("http")),
 					},
 					ControllerName: defaultGatewayClassController,
 					Conditions: []metav1.Condition{
@@ -900,7 +899,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("https")),
+								SectionName: new(gatewayv1.SectionName("https")),
 							},
 						},
 					},
@@ -910,7 +909,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 				{
 					ParentRef: gatewayv1.ParentReference{
 						Name:        "gtw",
-						SectionName: ptr.To(gatewayv1.SectionName("https")),
+						SectionName: new(gatewayv1.SectionName("https")),
 					},
 					ControllerName: defaultGatewayClassController,
 					Conditions: []metav1.Condition{
@@ -1016,12 +1015,12 @@ func TestSyncHTTPRoute(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 							{
 								Name:     "http2",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.org")),
+								Hostname: new(gatewayv1.Hostname("*.example.org")),
 							},
 						},
 					},
@@ -1085,12 +1084,12 @@ func TestSyncHTTPRoute(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 							{
 								Name:     "http2",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.org")),
+								Hostname: new(gatewayv1.Hostname("*.example.org")),
 							},
 						},
 					},
@@ -1153,12 +1152,12 @@ func TestSyncHTTPRoute(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 							{
 								Name:     "http2",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.org")),
+								Hostname: new(gatewayv1.Hostname("*.example.org")),
 							},
 						},
 					},
@@ -1182,7 +1181,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("http")),
+								SectionName: new(gatewayv1.SectionName("http")),
 							},
 						},
 					},
@@ -1196,7 +1195,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 				{
 					ParentRef: gatewayv1.ParentReference{
 						Name:        "gtw",
-						SectionName: ptr.To(gatewayv1.SectionName("http")),
+						SectionName: new(gatewayv1.SectionName("http")),
 					},
 					ControllerName: defaultGatewayClassController,
 					Conditions: []metav1.Condition{
@@ -1224,12 +1223,12 @@ func TestSyncHTTPRoute(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 							{
 								Name:     "http2",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.org")),
+								Hostname: new(gatewayv1.Hostname("*.example.org")),
 							},
 						},
 					},
@@ -1253,7 +1252,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("http")),
+								SectionName: new(gatewayv1.SectionName("http")),
 							},
 						},
 					},
@@ -1267,7 +1266,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 				{
 					ParentRef: gatewayv1.ParentReference{
 						Name:        "gtw",
-						SectionName: ptr.To(gatewayv1.SectionName("http")),
+						SectionName: new(gatewayv1.SectionName("http")),
 					},
 					ControllerName: defaultGatewayClassController,
 					Conditions: []metav1.Condition{
@@ -1295,7 +1294,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 						},
 					},
@@ -1319,7 +1318,7 @@ func TestSyncHTTPRoute(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.net")),
+								Hostname: new(gatewayv1.Hostname("*.example.net")),
 							},
 						},
 					},
@@ -1488,7 +1487,7 @@ func TestCreateGatewayUpstream(t *testing.T) {
 							ParentRefs: []gatewayv1.ParentReference{
 								{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("https")),
+									SectionName: new(gatewayv1.SectionName("https")),
 								},
 							},
 						},
@@ -1529,7 +1528,7 @@ func TestCreateGatewayUpstream(t *testing.T) {
 								{
 									ParentRef: gatewayv1.ParentReference{
 										Name:        "gtw",
-										SectionName: ptr.To(gatewayv1.SectionName("https")),
+										SectionName: new(gatewayv1.SectionName("https")),
 									},
 									ControllerName: defaultGatewayClassController,
 									Conditions: []metav1.Condition{
@@ -1783,7 +1782,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("https")),
+								SectionName: new(gatewayv1.SectionName("https")),
 							},
 						},
 					},
@@ -1794,7 +1793,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("https")),
+									SectionName: new(gatewayv1.SectionName("https")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -1928,11 +1927,11 @@ func TestHTTPRouteAccepted(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("https")),
+								SectionName: new(gatewayv1.SectionName("https")),
 							},
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("http")),
+								SectionName: new(gatewayv1.SectionName("http")),
 							},
 						},
 					},
@@ -1943,7 +1942,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("https")),
+									SectionName: new(gatewayv1.SectionName("https")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -1956,7 +1955,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("http")),
+									SectionName: new(gatewayv1.SectionName("http")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -2039,11 +2038,11 @@ func TestHTTPRouteAccepted(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("https")),
+								SectionName: new(gatewayv1.SectionName("https")),
 							},
 							{
 								Name:        "gtw2",
-								SectionName: ptr.To(gatewayv1.SectionName("http")),
+								SectionName: new(gatewayv1.SectionName("http")),
 							},
 						},
 					},
@@ -2054,7 +2053,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("https")),
+									SectionName: new(gatewayv1.SectionName("https")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -2067,7 +2066,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw2",
-									SectionName: ptr.To(gatewayv1.SectionName("http")),
+									SectionName: new(gatewayv1.SectionName("http")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -2345,7 +2344,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 						},
 					},
@@ -2416,7 +2415,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 						},
 					},
@@ -2556,7 +2555,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 						},
 					},
@@ -2622,7 +2621,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 						},
 					},
@@ -2688,12 +2687,12 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 							{
 								Name:     "http2",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.net")),
+								Hostname: new(gatewayv1.Hostname("*.example.net")),
 							},
 						},
 					},
@@ -2764,12 +2763,12 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 							{
 								Name:     "http2",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.net")),
+								Hostname: new(gatewayv1.Hostname("*.example.net")),
 							},
 						},
 					},
@@ -2793,7 +2792,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("http")),
+								SectionName: new(gatewayv1.SectionName("http")),
 							},
 						},
 					},
@@ -2809,7 +2808,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("http")),
+									SectionName: new(gatewayv1.SectionName("http")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -2843,12 +2842,12 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								Name:     "http",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.com")),
+								Hostname: new(gatewayv1.Hostname("*.example.com")),
 							},
 							{
 								Name:     "http2",
 								Protocol: gatewayv1.HTTPProtocolType,
-								Hostname: ptr.To(gatewayv1.Hostname("*.example.net")),
+								Hostname: new(gatewayv1.Hostname("*.example.net")),
 							},
 						},
 					},
@@ -2872,11 +2871,11 @@ func TestHTTPRouteAccepted(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("http")),
+								SectionName: new(gatewayv1.SectionName("http")),
 							},
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("http2")),
+								SectionName: new(gatewayv1.SectionName("http2")),
 							},
 						},
 					},
@@ -2887,7 +2886,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("http")),
+									SectionName: new(gatewayv1.SectionName("http")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -2900,7 +2899,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("http2")),
+									SectionName: new(gatewayv1.SectionName("http2")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -2957,7 +2956,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 						ParentRefs: []gatewayv1.ParentReference{
 							{
 								Name:        "gtw",
-								SectionName: ptr.To(gatewayv1.SectionName("http")),
+								SectionName: new(gatewayv1.SectionName("http")),
 							},
 						},
 					},
@@ -2972,7 +2971,7 @@ func TestHTTPRouteAccepted(t *testing.T) {
 							{
 								ParentRef: gatewayv1.ParentReference{
 									Name:        "gtw",
-									SectionName: ptr.To(gatewayv1.SectionName("http")),
+									SectionName: new(gatewayv1.SectionName("http")),
 								},
 								ControllerName: defaultGatewayClassController,
 								Conditions: []metav1.Condition{
@@ -3252,7 +3251,7 @@ func TestCreateGatewayCredentials(t *testing.T) {
 								TLS: &gatewayv1.ListenerTLSConfig{
 									CertificateRefs: []gatewayv1.SecretObjectReference{
 										{
-											Kind: ptr.To(gatewayv1.Kind("ConfigMap")),
+											Kind: new(gatewayv1.Kind("ConfigMap")),
 											Name: gatewayv1.ObjectName(cert1.Name),
 										},
 										{
@@ -3307,7 +3306,7 @@ func TestCreateGatewayCredentials(t *testing.T) {
 									CertificateRefs: []gatewayv1.SecretObjectReference{
 										{
 											Name:      gatewayv1.ObjectName(cert1.Name),
-											Namespace: ptr.To(gatewayv1.Namespace("other")),
+											Namespace: new(gatewayv1.Namespace("other")),
 										},
 										{
 											Name: gatewayv1.ObjectName(cert2.Name),
